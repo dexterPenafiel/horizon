@@ -1,3 +1,20 @@
+{%- comment -%} check if b2b {%- endcomment -%}
+{%- assign is_b2b = false -%}
+{%- for tag in customer.tags -%}
+  {%- assign downcase_tag = tag | downcase -%}
+  {%- if downcase_tag == 'b2b' -%}
+    {%- assign is_b2b = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign moq_limit = shop.metafields.custom.b2b_moq.value | default: 6 -%}
+{%- assign cart_count = cart.item_count -%}
+
+{%- assign show_moq_error = false -%}
+{%- if is_b2b and cart_count < moq_limit -%}
+  {%- assign show_moq_error = true -%}
+{%- endif -%}
+
 {%- doc -%}
   Renders the cart summary totals.
 
@@ -253,13 +270,13 @@
   </div>
 </div>
 
-<div class="cart__ctas">
+<div class="cart__ctas testdex">
   <button
     type="submit"
     id="checkout"
     class="cart__checkout-button button"
     name="checkout"
-    {% if cart == empty %}
+    {% if cart == empty or show_moq_error %}
       disabled
     {% endif %}
     form="cart-form"
