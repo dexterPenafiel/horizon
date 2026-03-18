@@ -15,6 +15,21 @@
   {%- assign show_moq_error = true -%}
 {%- endif -%}
 
+{%- if is_b2b -%}
+<style>
+  .cart-error-banner {
+    background: #fff5f5;
+    border: 2px solid #ff0000;
+    padding: 15px;
+    margin: 10px 0;
+  }
+  #checkout:disabled {
+    background-color: #ccc !important;
+    pointer-events: none;
+  }
+</style>
+{%- endif -%}
+
 {% doc %}
   Cart Products
 
@@ -87,7 +102,7 @@
         style="{%  render 'spacing-style', settings: block_settings %} --cart-items-gap:{{ block_settings.gap | append: "px" }};"
       >
       {% if show_moq_error %}
-        <div class="cart-error-banner" style="background: #fee2e2; color: #b91c1c; padding: 15px; margin-bottom: 20px; border: 1px solid #b91c1c;">
+        <div class="cart-error-banner" >
           <p><strong>B2B Order Minimum:</strong> You must have at least {{ moq_limit }} items to checkout. You currently have {{ cart_count }}.</p>
         </div>
       {% endif %}
